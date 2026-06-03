@@ -89,7 +89,7 @@ class ToastNotification(ctk.CTkToplevel):
         self.label = ctk.CTkLabel(
             self.frame,
             text=f"  {icon}  {message}",
-            font=ctk.CTkFont(size=13),
+            font=ctk.CTkFont(family="Microsoft YaHei", size=13),
             text_color=colors["fg"],
             anchor="w"
         )

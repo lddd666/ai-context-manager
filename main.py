@@ -17,6 +17,9 @@ APP_TITLE = "AI 背景词管理器"
 APP_SIZE = "960x640"
 APP_MIN_SIZE = (800, 500)
 
+# 全局字体配置（微软雅黑，笔画更粗更清晰）
+FONT_FAMILY = "Microsoft YaHei"
+
 
 # ==================== 编辑弹窗 ====================
 
@@ -49,10 +52,10 @@ class EditDialog(ctk.CTkToplevel):
 
         # 标题输入
         ctk.CTkLabel(self.main_frame, text="标题：",
-                     font=ctk.CTkFont(size=13, weight="bold")).pack(anchor="w", pady=(0, 4))
+                     font=ctk.CTkFont(family=FONT_FAMILY, size=13, weight="bold")).pack(anchor="w", pady=(0, 4))
         self.title_entry = ctk.CTkEntry(
             self.main_frame, placeholder_text="请输入背景词标题",
-            height=36, font=ctk.CTkFont(size=13)
+            height=36, font=ctk.CTkFont(family=FONT_FAMILY, size=13)
         )
         self.title_entry.pack(fill="x", pady=(0, 12))
         if item_title:
@@ -60,9 +63,9 @@ class EditDialog(ctk.CTkToplevel):
 
         # 内容输入
         ctk.CTkLabel(self.main_frame, text="内容：",
-                     font=ctk.CTkFont(size=13, weight="bold")).pack(anchor="w", pady=(0, 4))
+                     font=ctk.CTkFont(family=FONT_FAMILY, size=13, weight="bold")).pack(anchor="w", pady=(0, 4))
         self.content_textbox = ctk.CTkTextbox(
-            self.main_frame, height=200, font=ctk.CTkFont(size=13),
+            self.main_frame, height=200, font=ctk.CTkFont(family=FONT_FAMILY, size=13),
             wrap="word"
         )
         self.content_textbox.pack(fill="both", expand=True, pady=(0, 16))
@@ -129,11 +132,11 @@ class CategoryDialog(ctk.CTkToplevel):
         main_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
         ctk.CTkLabel(main_frame, text="分类名称：",
-                     font=ctk.CTkFont(size=13, weight="bold")).pack(anchor="w", pady=(0, 8))
+                     font=ctk.CTkFont(family=FONT_FAMILY, size=13, weight="bold")).pack(anchor="w", pady=(0, 8))
 
         self.name_entry = ctk.CTkEntry(
             main_frame, placeholder_text="请输入分类名称",
-            height=36, font=ctk.CTkFont(size=13)
+            height=36, font=ctk.CTkFont(family=FONT_FAMILY, size=13)
         )
         self.name_entry.pack(fill="x", pady=(0, 16))
         if default_name:
@@ -185,7 +188,7 @@ class ItemCard(ctk.CTkFrame):
         self.title_label = ctk.CTkLabel(
             title_frame,
             text=item_data.get("title", "无标题"),
-            font=ctk.CTkFont(size=14, weight="bold"),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=14, weight="bold"),
             anchor="w"
         )
         self.title_label.pack(side="left", fill="x", expand=True)
@@ -197,7 +200,7 @@ class ItemCard(ctk.CTkFrame):
         # 一键复制按钮
         ctk.CTkButton(
             btn_frame, text="📋 复制", width=70, height=28,
-            font=ctk.CTkFont(size=12),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             fg_color="#2d6a4f", hover_color="#40916c",
             command=lambda: on_copy(item_data) if on_copy else None
         ).pack(side="left", padx=(0, 4))
@@ -205,7 +208,7 @@ class ItemCard(ctk.CTkFrame):
         # 编辑按钮
         ctk.CTkButton(
             btn_frame, text="✏", width=32, height=28,
-            font=ctk.CTkFont(size=12),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             fg_color="#2d4a6a", hover_color="#406091",
             command=lambda: on_edit(cat_id, item_data) if on_edit else None
         ).pack(side="left", padx=(0, 4))
@@ -213,7 +216,7 @@ class ItemCard(ctk.CTkFrame):
         # 删除按钮
         ctk.CTkButton(
             btn_frame, text="🗑", width=32, height=28,
-            font=ctk.CTkFont(size=12),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             fg_color="#6a2d2d", hover_color="#914040",
             command=lambda: on_delete(cat_id, item_data) if on_delete else None
         ).pack(side="left")
@@ -225,7 +228,7 @@ class ItemCard(ctk.CTkFrame):
             self.content_label = ctk.CTkLabel(
                 self,
                 text=preview,
-                font=ctk.CTkFont(size=12),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=12),
                 text_color="gray",
                 anchor="w",
                 wraplength=700,
@@ -268,7 +271,7 @@ class App(ctk.CTk):
         self.logo_label = ctk.CTkLabel(
             self.search_frame,
             text="🤖 AI 背景词管理器",
-            font=ctk.CTkFont(size=18, weight="bold")
+            font=ctk.CTkFont(family=FONT_FAMILY, size=18, weight="bold")
         )
         self.logo_label.pack(side="left", padx=(16, 12))
 
@@ -281,21 +284,21 @@ class App(ctk.CTk):
             placeholder_text="🔍 搜索背景词（标题/内容）...",
             textvariable=self.search_var,
             width=350, height=36,
-            font=ctk.CTkFont(size=13)
+            font=ctk.CTkFont(family=FONT_FAMILY, size=13)
         )
         self.search_entry.pack(side="right", padx=(0, 16))
 
         # 搜索状态标签
         self.search_status = ctk.CTkLabel(
             self.search_frame, text="",
-            font=ctk.CTkFont(size=11), text_color="gray"
+            font=ctk.CTkFont(family=FONT_FAMILY, size=11), text_color="gray"
         )
         self.search_status.pack(side="right", padx=(0, 8))
 
         # 清除搜索按钮
         self.clear_search_btn = ctk.CTkButton(
             self.search_frame, text="✕", width=32, height=32,
-            font=ctk.CTkFont(size=14),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=14),
             fg_color="transparent", hover_color="#444444",
             text_color="gray",
             command=self._clear_search
@@ -329,12 +332,12 @@ class App(ctk.CTk):
 
         ctk.CTkLabel(
             cat_header, text="📁 分类",
-            font=ctk.CTkFont(size=15, weight="bold")
+            font=ctk.CTkFont(family=FONT_FAMILY, size=15, weight="bold")
         ).pack(side="left")
 
         ctk.CTkButton(
             cat_header, text="+", width=30, height=28,
-            font=ctk.CTkFont(size=16, weight="bold"),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=16, weight="bold"),
             command=self._on_add_category
         ).pack(side="right")
 
@@ -350,7 +353,7 @@ class App(ctk.CTk):
 
         self.rename_cat_btn = ctk.CTkButton(
             cat_footer, text="重命名", width=70, height=28,
-            font=ctk.CTkFont(size=12),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             fg_color="#2d4a6a", hover_color="#406091",
             command=self._on_rename_category
         )
@@ -358,7 +361,7 @@ class App(ctk.CTk):
 
         self.delete_cat_btn = ctk.CTkButton(
             cat_footer, text="删除", width=60, height=28,
-            font=ctk.CTkFont(size=12),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=12),
             fg_color="#6a2d2d", hover_color="#914040",
             command=self._on_delete_category
         )
@@ -375,13 +378,13 @@ class App(ctk.CTk):
 
         self.items_title_label = ctk.CTkLabel(
             items_header, text="📝 背景词列表",
-            font=ctk.CTkFont(size=15, weight="bold")
+            font=ctk.CTkFont(family=FONT_FAMILY, size=15, weight="bold")
         )
         self.items_title_label.pack(side="left")
 
         self.add_item_btn = ctk.CTkButton(
             items_header, text="+ 新增背景词", width=110, height=30,
-            font=ctk.CTkFont(size=13),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=13),
             command=self._on_add_item
         )
         self.add_item_btn.pack(side="right")
@@ -396,7 +399,7 @@ class App(ctk.CTk):
         self.empty_label = ctk.CTkLabel(
             self.items_scroll,
             text="请从左侧选择一个分类\n或创建新分类开始使用",
-            font=ctk.CTkFont(size=14),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=14),
             text_color="gray"
         )
         self.empty_label.pack(expand=True, pady=80)
@@ -415,7 +418,7 @@ class App(ctk.CTk):
             empty = ctk.CTkLabel(
                 self.cat_scroll,
                 text="暂无分类\n点击 + 创建",
-                font=ctk.CTkFont(size=13),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=13),
                 text_color="gray"
             )
             empty.pack(pady=30)
@@ -427,7 +430,7 @@ class App(ctk.CTk):
                 text=f"  {cat['name']}",
                 anchor="w",
                 height=36,
-                font=ctk.CTkFont(size=13),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=13),
                 fg_color="transparent",
                 hover_color=("gray75", "gray25"),
                 command=lambda c=cat: self._select_category(c["id"])
@@ -536,7 +539,7 @@ class App(ctk.CTk):
             self.empty_label = ctk.CTkLabel(
                 self.items_scroll,
                 text="请从左侧选择一个分类",
-                font=ctk.CTkFont(size=14),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=14),
                 text_color="gray"
             )
             self.empty_label.pack(expand=True, pady=80)
@@ -558,7 +561,7 @@ class App(ctk.CTk):
             self.empty_label = ctk.CTkLabel(
                 self.items_scroll,
                 text="该分类下暂无背景词\n点击「+ 新增背景词」添加",
-                font=ctk.CTkFont(size=14),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=14),
                 text_color="gray"
             )
             self.empty_label.pack(expand=True, pady=80)
@@ -583,7 +586,7 @@ class App(ctk.CTk):
         self.empty_label = ctk.CTkLabel(
             self.items_scroll,
             text="请从左侧选择一个分类\n或创建新分类开始使用",
-            font=ctk.CTkFont(size=14),
+            font=ctk.CTkFont(family=FONT_FAMILY, size=14),
             text_color="gray"
         )
         self.empty_label.pack(expand=True, pady=80)
@@ -678,14 +681,14 @@ class App(ctk.CTk):
             widget.destroy()
 
         results = storage.search_items(keyword)
-        self.items_title_label.configure(text=f"🔍 搜索结果")
+        self.items_title_label.configure(text="🔍 搜索结果")
         self.search_status.configure(text=f"找到 {len(results)} 条结果")
 
         if not results:
             empty = ctk.CTkLabel(
                 self.items_scroll,
                 text=f"未找到包含「{keyword}」的背景词",
-                font=ctk.CTkFont(size=14),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=14),
                 text_color="gray"
             )
             empty.pack(expand=True, pady=80)
@@ -700,7 +703,7 @@ class App(ctk.CTk):
             cat_label = ctk.CTkLabel(
                 self.items_scroll,
                 text=f"📁 {cat_name}",
-                font=ctk.CTkFont(size=11),
+                font=ctk.CTkFont(family=FONT_FAMILY, size=11),
                 text_color="gray",
                 anchor="w"
             )
